@@ -25,6 +25,14 @@ ensureChecklists(allTodos);
 ensureChecklists(doneTodos);
 
 document
+  .querySelector("#deleteAllDoneTodos")
+  .addEventListener("click", () => {
+    doneTodos = [];
+    updateLS(doneTodos, "doneTodos");
+    showDoneList();
+  });
+
+document
   .querySelector("#addTodoForm")
   .addEventListener("submit", function (event) {
     event.preventDefault();
