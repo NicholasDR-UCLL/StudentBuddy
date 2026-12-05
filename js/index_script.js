@@ -196,6 +196,148 @@ function renderChecklist(todo, checklistElement, editable) {
   checklistElement.append(list, addForm);
 }
 
+function createTodoSummary(todo, completed) {
+  const summary = document.createElement("div");
+  summary.className = "todo-summary";
+
+  const title = document.createElement("h3");
+  title.textContent = todo.text;
+
+  const deadline = document.createElement("p");
+  deadline.textContent = todo.deadline
+    ? new Date(todo.deadline).toLocaleString("nl-NL")
+    : "Geen deadline";
+
+  summary.append(title, deadline);
+  if (completed) {
+    const completedLabel = document.createElement("em");
+    completedLabel.textContent = "(Afgerond)";
+    summary.appendChild(completedLabel);
+  }
+  return summary;
+}
+
+function createTodoEditForm(todo, todoItem) {
+  todoItem.classList.add("todo-editing");
+  const form = document.createElement("form");
+  form.className = "todo-edit-form";
+  form.addEventListener("click", (event) => event.stopPropagation());
+
+  const fields = [
+    { key: "text", label: "Todo", required: true, type: "text" },
+    { key: "subject", label: "Vak", type: "text" },
+    { key: "link", label: "Link naar de taak", type: "text" },
+    { key: "deadline", label: "Deadline", type: "datetime-local" },
+  ];
+
+  fields.forEach(({ key, label, required, type }) => {
+    const fieldLabel = document.createElement("label");
+    fieldLabel.textContent = label;
+
+    const input = document.createElement("input");
+    input.type = type;
+    input.value = todo[key] || "";
+    input.required = Boolean(required);
+    input.dataset.todoField = key;
+    fieldLabel.appendChild(input);
+    form.appendChild(fieldLabel);
+  });
+
+  const confirmButton = document.createElement("button");
+  confirmButton.type = "submit";
+  confirmButton.textContent = "Confirm";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.textContent = "Cancel";
+  cancelButton.addEventListener("click", () => {
+    showTodoList();
+    showDoneList();
+  });
+
+  form.append(confirmButton, cancelButton);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const updatedText = form.querySelector('[data-todo-field="text"]').value.trim();
+    if (!updatedText) {
+      form.querySelector('[data-todo-field="text"]').focus();
+      return;
+    }
+
+    fields.forEach(({ key }) => {
+      todo[key] = form.querySelector(`[data-todo-field="${key}"]`).value.trim();
+    });
+    updateLS(allTodos, "allTodos");
+    showTodoList();
+  });
+
+  todoItem.querySelector(".todo-summary").replaceWith(form);
+  form.querySelector('[data-todo-field="text"]').focus();
+}
+
+function confirmTodoDelete(todo, completed) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "checklist-confirm-dialog";
+
+  const prompt = document.createElement("p");
+  prompt.textContent = "Are you sure you want to delete this?";
+
+  const confirmButton = document.createElement("button");
+  confirmButton.type = "button";
+  confirmButton.textContent = "Delete";
+  confirmButton.addEventListener("click", () => {
+    const todos = completed ? doneTodos : allTodos;
+    const index = todos.indexOf(todo);
+    if (index !== -1) {
+      todos.splice(index, 1);
+      updateLS(todos, completed ? "doneTodos" : "allTodos");
+    }
+    dialog.close();
+    dialog.remove();
+    showTodoList();
+    showDoneList();
+  });
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.textContent = "Cancel";
+  cancelButton.addEventListener("click", () => {
+    dialog.close();
+    dialog.remove();
+  });
+
+  dialog.append(prompt, confirmButton, cancelButton);
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+
+function createTodoActions(todo, todoItem, completed) {
+  const actions = document.createElement("div");
+  actions.className = "todo-actions";
+  actions.addEventListener("click", (event) => event.stopPropagation());
+
+  if (!completed) {
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "Edit";
+    editButton.setAttribute("aria-label", `Bewerk ${todo.text}`);
+    editButton.addEventListener("click", () => {
+      createTodoEditForm(todo, todoItem);
+    });
+    actions.appendChild(editButton);
+  }
+
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.textContent = "Delete";
+  deleteButton.setAttribute("aria-label", `Verwijder ${todo.text}`);
+  deleteButton.addEventListener("click", () => {
+    confirmTodoDelete(todo, completed);
+  });
+  actions.appendChild(deleteButton);
+  return actions;
+}
+
 function showTodoList() {
   const todoItems = document.querySelector("#todoItems");
   todoItems.innerHTML = "";
@@ -221,11 +363,7 @@ function showTodoList() {
     }
 
     // Always visible summary of the todo item
-    const summary = document.createElement("div");
-    const formattedDeadline = todo.deadline
-      ? new Date(todo.deadline).toLocaleString("nl-NL")
-      : "Geen deadline";
-    summary.innerHTML = `<h3>${todo.text}</h3><p>${formattedDeadline}</p>`;
+    const summary = createTodoSummary(todo, false);
 
     const doneBtn = document.createElement("button");
     doneBtn.textContent = "Done";
@@ -237,6 +375,7 @@ function showTodoList() {
     summary.appendChild(doneBtn);
 
     todoItem.appendChild(summary);
+    todoItem.appendChild(createTodoActions(todo, todoItem, false));
 
     // Hidden details that can be toggled on click
     const details = document.createElement("div");
@@ -293,14 +432,9 @@ function showDoneList() {
     todoItem.style.cursor = "pointer";
     todoItem.style.opacity = "0.7";
 
-    const summary = document.createElement("div");
-    const formattedDeadline = todo.deadline
-      ? new Date(todo.deadline).toLocaleString("nl-NL")
-      : "Geen deadline";
-    summary.innerHTML =
-      `<h3>${todo.text}</h3><p>${formattedDeadline}</p>` +
-      " <em>(Afgerond)</em>";
+    const summary = createTodoSummary(todo, true);
     todoItem.appendChild(summary);
+    todoItem.appendChild(createTodoActions(todo, todoItem, true));
 
     const details = document.createElement("div");
     details.style.display = "none";

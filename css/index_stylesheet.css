@@ -112,6 +112,39 @@ main h1 {
   line-height: 1;
 }
 
+.todo-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5em;
+  margin-top: .5em;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.tasks > li:hover .todo-actions,
+.tasks > li:focus-within .todo-actions {
+  opacity: 1;
+}
+
+.tasks > li.todo-editing .todo-actions {
+  display: none;
+}
+
+.todo-edit-form {
+  display: grid;
+  gap: .5em;
+}
+
+.todo-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: .2em;
+}
+
+.todo-edit-form button + button {
+  margin-left: .5em;
+}
+
 .overdue{
   color: #fff;
   background-color: var(--death) !important;
