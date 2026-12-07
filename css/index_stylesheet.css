@@ -83,7 +83,7 @@ main h1 {
   box-shadow: 0 2px 10px inset #000;
 }
 
-.tasks li {
+.tasks > li {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -98,7 +98,7 @@ main h1 {
   margin: auto;
   min-height: 8em;
 }
-.tasks li:hover{
+.tasks > li:hover{
   scale: 1.1;
   box-shadow: 0 2px 10px;
 }
@@ -239,6 +239,64 @@ form label {
 }
 input:disabled{
   cursor:not-allowed;
+}
+
+.todo-checklist h4 {
+  margin-bottom: .5em;
+}
+
+.checklist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding: .35em 0;
+}
+
+.checklist-item-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.checklist-item-done .checklist-item-text {
+  text-decoration: line-through;
+  opacity: .65;
+}
+
+.checklist-item button {
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.checklist-item:hover button,
+.checklist-item:focus-within button {
+  opacity: 1;
+}
+
+.checklist-add-form {
+  display: flex;
+  gap: .5em;
+  margin-top: .5em;
+}
+
+.checklist-add-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist-confirm-dialog {
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px #00000050;
+}
+
+.checklist-confirm-dialog button + button {
+  margin-left: .5em;
 }
 
 button, input{
