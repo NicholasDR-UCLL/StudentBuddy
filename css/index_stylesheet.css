@@ -85,6 +85,8 @@ main h1 {
 
 .tasks li {
   flex: 1;
+  display: flex;
+  flex-direction: column;
   min-width: 200px;
   max-width: 500px;
   border-radius: 10px;
@@ -93,6 +95,8 @@ main h1 {
   box-shadow: 0px 2px 5px #00000050;
   cursor: pointer;
   transition: all .2s;
+  margin: auto;
+  min-height: 8em;
 }
 .tasks li:hover{
   scale: 1.1;
@@ -110,6 +114,57 @@ main h1 {
 .tasks li h3{
   margin-top: 0;
   line-height: 1;
+}
+
+.tasks .emptyList{
+  box-shadow: none;
+  background: #00000000;
+  text-align: center;
+  cursor: default;
+}
+.tasks .emptyList p{
+  margin: auto;
+}
+.tasks .emptyList:hover{
+  box-shadow: none;
+  scale: 1;
+}
+
+.todo-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5em;
+  margin-top: auto;
+  transition: opacity .15s;
+}
+
+.todo-actions > * {
+  opacity: 0;
+  transition: all .2s;
+}
+
+.tasks > li:hover .todo-actions > *,
+.tasks > li:focus-visible .todo-actions > *{
+  opacity: 1;
+}
+
+.tasks > li.todo-editing .todo-actions {
+  display: none;
+}
+
+.todo-edit-form {
+  display: grid;
+  gap: .5em;
+}
+
+.todo-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: .2em;
+}
+
+.todo-edit-form button + button {
+  margin-left: .5em;
 }
 
 .overdue{
@@ -190,7 +245,8 @@ button, input{
   font-family: "Open Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
-  font-variation-settings:
+  cursor: pointer;
+  font-variation-settings:url(../../../../ShareX/Screenshots/firefox_26_12_07_1796604835_uY78uMB1uJ.webp)
     "wdth" 100;
 }
 
@@ -218,8 +274,8 @@ body:has(.grid) h1{
   box-shadow: 0 4px 8px rgba(5, 5, 5, 5);
   padding: 0 1.5em;
 }
-.grid-text > *{
-  /* margin: 0 24px; */
+.grid-text > h2{
+  text-wrap: wrap;
 }
 
 .grid-item, .grid-text{

@@ -143,10 +143,10 @@ function markAsDone(index) {
 function showTodoList() {
   const todoItems = document.querySelector("#todoItems");
   todoItems.innerHTML = "";
+  todoItems.innerHTML = allTodos.length == 0 ? `<li class="emptyList"><p>Nog geen taken.</p></li>` : "";
 
   allTodos.forEach((todo, index) => {
     const todoItem = document.createElement("li");
-    todoItem.style.cursor = "pointer";
 
     let isUrgent = false;
     let timeLeftString = "Geen deadline";
@@ -165,22 +165,20 @@ function showTodoList() {
     }
 
     // Always visible summary of the todo item
-    const summary = document.createElement("div");
-    const formattedDeadline = todo.deadline
-      ? new Date(todo.deadline).toLocaleString("nl-NL")
-      : "Geen deadline";
-    summary.innerHTML = `<h3>${todo.text}</h3><p>${formattedDeadline}</p>`;
+    const summary = createTodoSummary(todo, false);
+    todoItem.appendChild(summary);
+
+    const actions = createTodoActions(todo, todoItem, false)
+    todoItem.appendChild(actions);
 
     const doneBtn = document.createElement("button");
     doneBtn.textContent = "Done";
-    doneBtn.style.marginLeft = "10px";
+    doneBtn.style.opacity = "1";
     doneBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       markAsDone(index);
     });
-    summary.appendChild(doneBtn);
-
-    todoItem.appendChild(summary);
+    actions.appendChild(doneBtn);
 
     // Hidden details that can be toggled on click
     const details = document.createElement("div");
@@ -218,11 +216,10 @@ function showTodoList() {
 
 function showDoneList() {
   const doneItems = document.querySelector("#doneItems");
-  doneItems.innerHTML = "";
+  doneItems.innerHTML = doneTodos.length == 0 ? `<li class="emptyList"><p>Nog geen voltooide taken.</p></li>` : "";
 
   doneTodos.forEach((todo) => {
     const todoItem = document.createElement("li");
-    todoItem.style.cursor = "pointer";
     todoItem.style.opacity = "0.7";
 
     const summary = document.createElement("div");

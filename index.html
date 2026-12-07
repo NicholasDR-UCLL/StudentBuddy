@@ -8,41 +8,64 @@
     <title>Student Buddy</title>
   </head>
   <body>
-    <div id="studyTipPop">
-        <div class="studytip">
-            <h2 id="tipTitle"></h2>
-            <h3 id="tipText"></h3>
-        </div>
-    </div>
-    <div>
+  <header>
+    <h2><a href="#">Student Buddy</a></h2>
+    <nav>
+      <ul>
+        <li>
+          <a href="#">Hoofdpagina</a>
+        </li>
+        <li>
+          <a href="ontspanning.html">Studietips</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2 id="tipTitle"></h2>
+      <p id="tipText"></p>
+    </section>
+
+    <section>
       <h2>Todo List</h2>
       <ul class="tasks" id="todoItems"></ul>
-    </div>
+    </section>
 
-    <div>
+    <section>
       <h2>Voltooide Taken</h2>
+      <button type="button" id="deleteAllDoneTodos">
+        Delete all completed tasks
+      </button>
       <ul class="tasks" id="doneItems"></ul>
     </div>
 
+    <section>
     <form id="addTodoForm">
+      <p>
       <label for="newTodo">Nieuwe todo:</label>
       <input
         required
         type="text"
         id="newTodo"
         placeholder="Voeg een nieuwe todo toe"
-      />
+      /></p>
+      <p>
       <label for="newTodoSubject">Vak:</label>
       <input
         type="text"
         id="newTodoSubject"
         placeholder="Mobile Apps (optioneel)"
-      />
+      /></p>
+      <p>
       <label for="newTodoLink">Link naar de taak (optioneel):</label>
-      <input type="text" id="newTodoLink" placeholder="link (optioneel)" />
+      <input type="text" id="newTodoLink" placeholder="link (optioneel)" /></p>
+      <p>
       <label for="newTodoDeadline">Deadline (optioneel):</label>
-      <input type="datetime-local" id="newTodoDeadline" />
+      <input type="datetime-local" id="newTodoDeadline" /></p>
       <button type="submit" id="addTodo">Toevoegen</button>
     </form>
+    </section>
+  </main>
   </body>
 </html>
