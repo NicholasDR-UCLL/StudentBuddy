@@ -1,9 +1,19 @@
 import { tips } from "./studietips.js";
+import { quotes } from "./motivatie.js";
 
-const randomTip = Math.floor(Math.random() * tips.length);
+const tipTitle = document.getElementById("tipTitle");
+const tipText = document.getElementById("tipText");
 
-document.getElementById("tipTitle").textContent = tips[randomTip].title;
-document.getElementById("tipText").textContent = tips[randomTip].text;
+if (tipTitle && tipText) {
+    const randomTip = Math.floor(Math.random() * tips.length);
+    tipTitle.textContent = tips[randomTip].title;
+    tipText.textContent = tips[randomTip].text;
+}
+
+const randomQuote = Math.floor(Math.random() * quotes.length);
+
+document.getElementById("quoteTitle").textContent = quotes[randomQuote].title;
+document.getElementById("quoteText").textContent =  quotes[randomQuote].text;
 
 function updateLS(newItem, storageItem) {
   localStorage.removeItem(storageItem);

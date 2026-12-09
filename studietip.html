@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudyTip</title>
     <link rel="stylesheet" href="css/index_stylesheet.css">
-    <script src="js/studytip_script.js" defer></script>
+    <script src="/js/index_script.js" type="module"></script>
 </head>
 <body>
   <header>
@@ -16,18 +16,19 @@
           <a href="index.html">Hoofdpagina</a>
         </li>
         <li>
-          <a href="#">Studietips</a>
+          <a href="ontspanning.html">Ontspanning</a>
+        </li>
+        <li>
+          <a href="#">Studietip</a>
         </li>
       </ul>
     </nav>
   </header>
   <main>
-    <div id="studyTipPop">
-        <div class="studytip">
-            <h2 id="tipTitle"></h2>
-            <h3 id="tipText"></h3>
-        </div>
-    </div>
+    <section>
+      <h2 id="tipTitle"></h2>
+      <p id="tipText"></p>
+    </section>
   </main>
 </body>
 </html>
