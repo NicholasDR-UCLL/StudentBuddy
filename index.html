@@ -45,47 +45,9 @@
 
     <section>
     <form id="addTodoForm">
-      <table>
-        <tr>
-          <td><label for="newTodo">Nieuwe todo:</label></td>
-          <td>
-            <input
-              required
-              type="text"
-              id="newTodo"
-              placeholder="Voeg een nieuwe todo toe"/>
-          </td>
-        </tr>
-        <tr>
-          <td><label for="newTodoSubject">Vak:</label></td>
-          <td>
-            <input
-              required
-              type="text"
-              id="newTodo"
-              placeholder="Voeg een nieuwe todo toe"/>
-          </td>
-        </tr>
-        <tr>
-          <td><label for="newTodoLink">Link naar de taak (optioneel):</label></td>
-          <td>
-            <input type="text" id="newTodoLink" placeholder="link (optioneel)" />
-          </td>
-        </tr>
-        <tr>
-          <td><label for="newTodoDeadline">Deadline (optioneel):</label></td>
-          <td>
-            <input type="datetime-local" id="newTodoDeadline" />
-          </td>
-        </tr>
-        <tr>
-          <td><button type="submit" id="addTodo">Toevoegen</button></td>
-        </tr>
-      </table>
-      <hr>
       <p>
       <label for="newTodo">Nieuwe todo:</label>
-      <input disabled
+      <input
         required
         type="text"
         id="newTodo"
@@ -93,18 +55,18 @@
       /></p>
       <p>
       <label for="newTodoSubject">Vak:</label>
-      <input disabled
+      <input 
         type="text"
         id="newTodoSubject"
         placeholder="Mobile Apps (optioneel)"
       /></p>
       <p>
       <label for="newTodoLink">Link naar de taak (optioneel):</label>
-      <input disabled type="text" id="newTodoLink" placeholder="link (optioneel)" /></p>
+      <input type="text" id="newTodoLink" placeholder="link (optioneel)" /></p>
       <p>
       <label for="newTodoDeadline">Deadline (optioneel):</label>
-      <input disabled type="datetime-local" id="newTodoDeadline" /></p>
-      <button disabled type="submit" id="addTodo">Toevoegen</button>
+      <input type="datetime-local" id="newTodoDeadline" /></p>
+      <button type="submit" id="addTodo">Toevoegen</button>
     </form>
     </section>
   </main>

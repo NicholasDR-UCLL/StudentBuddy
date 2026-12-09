@@ -216,8 +216,14 @@ main h1 {
   box-shadow: 5px 5px 5px #00000050;
 }
 
+form table{
+  width: 100%;
+  table-layout: auto;
+}
+
 form p {
-  display: flex;
+  display: grid;
+  grid-template-columns: 4fr 1fr;
   justify-content: space-between;
 }
 button, input{
