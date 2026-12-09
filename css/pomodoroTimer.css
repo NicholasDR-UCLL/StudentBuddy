@@ -1,0 +1,148 @@
+
+.container {
+    box-sizing: border-box;
+    width: min(100%, 480px);
+    min-height: 480px;
+    margin: 2em auto;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #eee;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px #00000030;
+}
+
+.timer-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .75em;
+    width: 100%;
+    margin-bottom: 2em;
+}
+
+.timer-container button {
+    padding: .6em 1em;
+    border: var(--secondary) solid 2px;
+    border-radius: 1em;
+    background-color: #fff;
+    color: #000;
+    font-weight: 600;
+    transition: all .2s;
+}
+
+.timer-container button:hover {
+    background-color: var(--primary);
+    transform: scale(1.05);
+}
+
+.timer-container .active {
+    background-color: var(--primary);
+}
+
+#longbrkbtn {
+    display: none;
+}
+
+.pomdoro-count {
+    display: none;
+    margin-bottom: 1em;
+    font-weight: 800;
+    font-size: 1.2em;
+}
+
+.function-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    width: 100%;
+}
+
+.function-buttons button {
+    padding: .6em 1.5em;
+    border: var(--secondary) solid 2px;
+    border-radius: 1em;
+    background-color: #fff;
+    color: #000;
+    font-weight: 600;
+    transition: all .2s;
+}
+
+.function-buttons button:hover {
+    background-color: var(--primary);
+    transform: scale(1.05);
+}
+
+#startbtn {
+    background-color: var(--primary);
+}
+
+#pausebtn {
+    background-color: #eee;
+}
+
+#resetbtn {
+    background-color: #fff;
+}
+
+.progressbar {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--secondary) 0deg,
+        #ccc 0deg
+    );
+    transition: background .3s ease;
+}
+
+.progrsbar-inner {
+    width: 88%;
+    height: 88%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #eee;
+}
+
+.progressbar-number {
+    color: #000;
+    font-weight: 800;
+    font-size: 2.5rem;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 1.5em 1em;
+    }
+
+    .timer-container {
+        gap: .5em;
+    }
+
+    .timer-container button {
+        padding: .5em .7em;
+    }
+
+    .progressbar {
+        width: 170px;
+        height: 170px;
+    }
+
+    .function-buttons {
+        gap: .5em;
+    }
+
+    .function-buttons button {
+        padding: .6em 1em;
+    }
+}

@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudyTip</title>
     <link rel="stylesheet" href="css/index_stylesheet.css">
+    <link rel="stylesheet" href="css/pomodoroTimer.css">
     <script src="/js/index_script.js" type="module"></script>
+    <script src="/js/pomodoro.js" defer type="module"></script>
 </head>
 <body>
   <header>
@@ -29,6 +31,24 @@
       <h2 id="tipTitle"></h2>
       <p id="tipText"></p>
     </section>
+    <div class="container">
+      <div class="timer-container">
+        <button id="pomodorobtn" class="active">Pomodoro</button>
+        <button id="shortbrkbtn">Shortbreak</button>
+        <button id="longbrkbtn">Long break</button>
+      </div>
+      <div class="pomdoro-count"></div>
+      <div class="progressbar">
+        <div class="progrsbar-inner">
+          <h2 class="progressbar-number">25:00</h2>
+        </div>
+      </div>
+      <div class="function-buttons">
+        <button id="startbtn">Start</button>
+        <button id="pausebtn">Pause</button>
+        <button id="resetbtn">Reset</button>
+      </div>
+    </div>
   </main>
 </body>
 </html>
