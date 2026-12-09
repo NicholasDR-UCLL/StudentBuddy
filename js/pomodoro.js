@@ -7,6 +7,8 @@ const pomodoroBtn = document.getElementById("pomodorobtn");
 const shortbrkBtn = document.getElementById("shortbrkbtn");
 const longbrkBtn = document.getElementById("longbrkbtn");
 const pomCount = document.querySelector(".pomdoro-count");
+const customMinutes = document.getElementById("customMinutes");
+const setCustomTimerBtn = document.getElementById("setCustomTimer");
 
 let pomdoroCount = 0;
 const pomodorountilLongbrk = 4;
@@ -24,6 +26,15 @@ pomodoroBtn.addEventListener("click", () => {setTimeType("POMODORO");});
 shortbrkBtn.addEventListener("click", () => {setTimeType("SHORTBREAK");});
 longbrkBtn.addEventListener("click", () => {setTimeType("LONGBREAK");});
 resetBtn.addEventListener("click", () => {resetTimer();});
+setCustomTimerBtn.addEventListener("click", () => {const minutes = Number(customMinutes.value);
+    if (minutes < 1 || minutes > 180 || !Number.isInteger(minutes)) {
+        alert("Geef een aantal minuten tussen 1 en 180 in.");
+        return;
+    }
+    pomodoroType = "CUSTOM"; timerValue = minutes * 60; multipliervalue = 360 / timerValue;
+    clearInterval(progressInterval); 
+    setProgressInfo();
+});
 
 function startTimer() {
     progressInterval = setInterval(() => {
@@ -37,9 +48,6 @@ function startTimer() {
             pomCount.style.color = "white";
             pomCount.style.fontSize = "30px";
             pomCount.textContent = `Pomodoro Count ${pomdoroCount}`;
-            if (pomdoroCount % pomodorountilLongbrk === 0) {
-                longbrkBtn.style.display = "flex";
-            }
             setTimeType(pomodoroType);
         }
     }, 1000);
@@ -84,6 +92,7 @@ function setTimeType(type) {
 
 function resetTimer() {
     clearInterval(progressInterval);
+    if (pomodoroType === "CUSTOM") {return;}
     timerValue =
     pomodoroType === "POMODORO"
     ? pomodorotimer
