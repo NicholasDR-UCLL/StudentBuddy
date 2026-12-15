@@ -21,7 +21,7 @@
     flex-wrap: wrap;
     gap: .75em;
     width: 100%;
-    margin-bottom: 2em;
+    margin-bottom: 1em;
 }
 
 .timer-container button {
@@ -49,7 +49,7 @@
 
 .pomdoro-count {
     display: none;
-    margin-bottom: 1em;
+    margin: .5em 0;
     font-weight: 800;
     font-size: 1.2em;
 }

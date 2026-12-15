@@ -39,14 +39,11 @@ setCustomTimerBtn.addEventListener("click", () => {const minutes = Number(custom
 function startTimer() {
     progressInterval = setInterval(() => {
         timerValue--;
-        console.log(timerValue);
         setProgressInfo();
-        if (timerValue === 0) {
+        if (timerValue <= 0) {
             clearInterval(progressInterval);
             pomdoroCount++;
-            pomCount.style.display = "block";
-            pomCount.style.color = "white";
-            pomCount.style.fontSize = "30px";
+            pomCount.style.display = "block"
             pomCount.textContent = `Pomodoro Count ${pomdoroCount}`;
             setTimeType(pomodoroType);
         }
